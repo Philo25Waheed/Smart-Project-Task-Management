@@ -1,0 +1,713 @@
+{
+  "departments": [
+    {
+      "deptId": 1,
+      "deptName": "Management \u0026 PMO",
+      "location": "Munich HQ - Floor 4"
+    },
+    {
+      "deptId": 2,
+      "deptName": "Backend \u0026 Core Development",
+      "location": "Berlin Tech Hub - Floor 2"
+    },
+    {
+      "deptId": 3,
+      "deptName": "UI/UX \u0026 Product Design",
+      "location": "Berlin Tech Hub - Floor 3"
+    },
+    {
+      "deptId": 4,
+      "deptName": "Quality Assurance \u0026 Staging",
+      "location": "Frankfurt Lab - Floor 1"
+    },
+    {
+      "deptId": 5,
+      "deptName": "HR \u0026 Cloud Administration",
+      "location": "Munich HQ - Floor 1"
+    }
+  ],
+  "employees": [
+    {
+      "empId": 101,
+      "name": "Philopateer Wahed",
+      "email": "pm@sptm.de",
+      "passwordHash": "sptm123",
+      "role": "ProjectManager",
+      "specialization": "Agile Scrum \u0026 PMO Lead",
+      "deptId": 1
+    },
+    {
+      "empId": 102,
+      "name": "Yousef Mohamed",
+      "email": "yousef@sptm.de",
+      "passwordHash": "sptm123",
+      "role": "Developer",
+      "specialization": "C# Backend \u0026 REST APIs",
+      "deptId": 2
+    },
+    {
+      "empId": 103,
+      "name": "Noran Ahmed",
+      "email": "noran@sptm.de",
+      "passwordHash": "sptm123",
+      "role": "Developer",
+      "specialization": "Frontend UI \u0026 Bilingual RTL",
+      "deptId": 3
+    },
+    {
+      "empId": 104,
+      "name": "Hans Mueller",
+      "email": "hans@sptm.de",
+      "passwordHash": "sptm123",
+      "role": "Developer",
+      "specialization": "Distributed Systems (C#)",
+      "deptId": 2
+    },
+    {
+      "empId": 105,
+      "name": "Shrouk Khalaf",
+      "email": "qa@sptm.de",
+      "passwordHash": "sptm123",
+      "role": "QATester",
+      "specialization": "Staging Lab Frankfurt-01",
+      "deptId": 4
+    },
+    {
+      "empId": 106,
+      "name": "Kerolos Nady",
+      "email": "admin@sptm.de",
+      "passwordHash": "sptm123",
+      "role": "AdminManager",
+      "specialization": "CC-DE-CLOUD-900",
+      "deptId": 5
+    }
+  ],
+  "projects": [
+    {
+      "projId": 1,
+      "title": "SPTM Core Enterprise Platform",
+      "description": "Centralized task lifecycle, immutable audit logging, and QA staging synchronization.",
+      "deadline": "2026-12-28",
+      "budget": 48500,
+      "status": "Active",
+      "managerId": 101,
+      "progressPct": 42.9
+    },
+    {
+      "projId": 2,
+      "title": "Digital Shift Handover \u0026 Cloud FinOps",
+      "description": "Automated shift reconciliation engine with AWS/Azure cost governance and RTL support.",
+      "deadline": "2027-01-15",
+      "budget": 32000,
+      "status": "Active",
+      "managerId": 101,
+      "progressPct": 0
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": 1001,
+      "title": "Design Normalized Relational Schema \u0026 C# Domain Entities",
+      "description": "Implement 6 core entities with referential integrity and OOP inheritance.",
+      "status": "Done",
+      "priority": "High",
+      "dueDate": "2026-11-20",
+      "branchName": "feature/sptm-5-schema",
+      "projId": 1,
+      "assignedEmpId": 102,
+      "assignedEmployeeName": "Yousef Mohamed",
+      "projectTitle": "SPTM Core Enterprise Platform",
+      "isOverdueFlag": false,
+      "decisionRule": "OR3: Standard Workflow"
+    },
+    {
+      "taskId": 1002,
+      "title": "Implement Workload Cap Guard (\u003C 5 Active Tasks)",
+      "description": "Block developer over-allocation with HTTP 409 warning.",
+      "status": "Done",
+      "priority": "High",
+      "dueDate": "2026-11-25",
+      "branchName": "feature/sptm-5-workload",
+      "projId": 1,
+      "assignedEmpId": 102,
+      "assignedEmployeeName": "Yousef Mohamed",
+      "projectTitle": "SPTM Core Enterprise Platform",
+      "isOverdueFlag": false,
+      "decisionRule": "OR3: Standard Workflow"
+    },
+    {
+      "taskId": 1003,
+      "title": "Build Immutable Audit Log Trigger on Status Change",
+      "description": "Capture ActorId, OldStatus, NewStatus, and UTC timestamp on every transition.",
+      "status": "Done",
+      "priority": "High",
+      "dueDate": "2026-12-12",
+      "branchName": "feature/sptm-7-audit",
+      "projId": 1,
+      "assignedEmpId": 102,
+      "assignedEmployeeName": "Yousef Mohamed",
+      "projectTitle": "SPTM Core Enterprise Platform",
+      "isOverdueFlag": false,
+      "decisionRule": "OR3: Standard Workflow"
+    },
+    {
+      "taskId": 1004,
+      "title": "Bilingual EN/AR RTL Shift Handover Module",
+      "description": "Support Arabic right-to-left shift notes and export alignment (Fixes SPTM-14).",
+      "status": "Ready for QA",
+      "priority": "Medium",
+      "dueDate": "2026-12-14",
+      "branchName": "feature/sptm-8-rtl-handover",
+      "projId": 2,
+      "assignedEmpId": 103,
+      "assignedEmployeeName": "Noran Ahmed",
+      "projectTitle": "Digital Shift Handover \u0026 Cloud FinOps",
+      "isOverdueFlag": true,
+      "decisionRule": "OR1: Immediate Alert \u0026 Critical Matrix"
+    },
+    {
+      "taskId": 1005,
+      "title": "Idempotent Overdue Email Alert Dispatcher",
+      "description": "Eliminate duplicate overdue email triggers on page refresh (Fixes SPTM-13).",
+      "status": "In Progress",
+      "priority": "High",
+      "dueDate": "2026-12-01",
+      "branchName": "bugfix/sptm-13-idempotent-alert",
+      "projId": 2,
+      "assignedEmpId": 102,
+      "assignedEmployeeName": "Yousef Mohamed",
+      "projectTitle": "Digital Shift Handover \u0026 Cloud FinOps",
+      "isOverdueFlag": true,
+      "decisionRule": "OR1: Immediate Alert \u0026 Critical Matrix"
+    },
+    {
+      "taskId": 1006,
+      "title": "AWS \u0026 Azure Invoice Cost Reconciliation API",
+      "description": "Aggregate monthly cloud vendor invoices by department.",
+      "status": "Ready for QA",
+      "priority": "Medium",
+      "dueDate": "2026-12-18",
+      "branchName": "feature/sptm-12-finops",
+      "projId": 2,
+      "assignedEmpId": 103,
+      "assignedEmployeeName": "Noran Ahmed",
+      "projectTitle": "Digital Shift Handover \u0026 Cloud FinOps",
+      "isOverdueFlag": true,
+      "decisionRule": "OR1: Immediate Alert \u0026 Critical Matrix"
+    },
+    {
+      "taskId": 1007,
+      "title": "Legacy Excel Importer Parser",
+      "description": "Migrate historical department task sheets.",
+      "status": "In Progress",
+      "priority": "Low",
+      "dueDate": "2026-12-19",
+      "branchName": "feature/excel-import",
+      "projId": 1,
+      "assignedEmpId": 104,
+      "assignedEmployeeName": "Hans Mueller",
+      "projectTitle": "SPTM Core Enterprise Platform",
+      "isOverdueFlag": true,
+      "decisionRule": "OR1: Immediate Alert \u0026 Critical Matrix"
+    },
+    {
+      "taskId": 1008,
+      "title": "SMTP Relay Retry Queue",
+      "description": "Resilient mail delivery with exponential backoff.",
+      "status": "In Progress",
+      "priority": "High",
+      "dueDate": "2026-12-03",
+      "branchName": "feature/smtp-retry",
+      "projId": 2,
+      "assignedEmpId": 104,
+      "assignedEmployeeName": "Hans Mueller",
+      "projectTitle": "Digital Shift Handover \u0026 Cloud FinOps",
+      "isOverdueFlag": true,
+      "decisionRule": "OR1: Immediate Alert \u0026 Critical Matrix"
+    },
+    {
+      "taskId": 1009,
+      "title": "Nightly Database Backup Worker",
+      "description": "Automated encrypted snapshots at 02:00 CET.",
+      "status": "Pending",
+      "priority": "Medium",
+      "dueDate": "2026-12-20",
+      "branchName": "feature/db-backup",
+      "projId": 1,
+      "assignedEmpId": 104,
+      "assignedEmployeeName": "Hans Mueller",
+      "projectTitle": "SPTM Core Enterprise Platform",
+      "isOverdueFlag": true,
+      "decisionRule": "OR1: Immediate Alert \u0026 Critical Matrix"
+    },
+    {
+      "taskId": 1010,
+      "title": "RBAC Session Token Validator",
+      "description": "Enforce role boundaries across REST endpoints.",
+      "status": "Ready for QA",
+      "priority": "High",
+      "dueDate": "2026-12-10",
+      "branchName": "feature/rbac-guard",
+      "projId": 1,
+      "assignedEmpId": 104,
+      "assignedEmployeeName": "Hans Mueller",
+      "projectTitle": "SPTM Core Enterprise Platform",
+      "isOverdueFlag": true,
+      "decisionRule": "OR1: Immediate Alert \u0026 Critical Matrix"
+    },
+    {
+      "taskId": 1011,
+      "title": "Sprint Velocity Telemetry Aggregator",
+      "description": "Compute real-time completion ratio under 2.0s SLA.",
+      "status": "Pending",
+      "priority": "Low",
+      "dueDate": "2026-12-22",
+      "branchName": "feature/velocity-calc",
+      "projId": 2,
+      "assignedEmpId": 104,
+      "assignedEmployeeName": "Hans Mueller",
+      "projectTitle": "Digital Shift Handover \u0026 Cloud FinOps",
+      "isOverdueFlag": false,
+      "decisionRule": "OR3: Standard Workflow"
+    },
+    {
+      "taskId": 1012,
+      "title": "JWT Auth Filter",
+      "description": "",
+      "status": "Pending",
+      "priority": "High",
+      "dueDate": "2026-12-25",
+      "branchName": "feature/sptm-task-1012",
+      "projId": 1,
+      "assignedEmpId": 102,
+      "assignedEmployeeName": "Yousef Mohamed",
+      "projectTitle": "SPTM Core Enterprise Platform",
+      "isOverdueFlag": false,
+      "decisionRule": "OR2: Critical Path Matrix"
+    },
+    {
+      "taskId": 1013,
+      "title": "implement",
+      "description": "xfghj,k",
+      "status": "Pending",
+      "priority": "Medium",
+      "dueDate": "2026-12-20",
+      "branchName": "login",
+      "projId": 2,
+      "assignedEmpId": 102,
+      "assignedEmployeeName": "Yousef Mohamed",
+      "projectTitle": "Digital Shift Handover \u0026 Cloud FinOps",
+      "isOverdueFlag": true,
+      "decisionRule": "OR1: Immediate Alert \u0026 Critical Matrix"
+    }
+  ],
+  "shiftReports": [
+    {
+      "reportId": 501,
+      "empId": 102,
+      "employeeName": "Yousef Mohamed",
+      "shiftDate": "2026-12-05",
+      "hoursWorked": 8,
+      "activeBranch": "feature/sptm-7-audit",
+      "summaryNotes": "Completed immutable AuditLog repository and pushed build to Frankfurt QA staging queue.",
+      "hasDiscrepancyFlag": false
+    },
+    {
+      "reportId": 502,
+      "empId": 103,
+      "employeeName": "Noran Ahmed",
+      "shiftDate": "2026-12-05",
+      "hoursWorked": 7.5,
+      "activeBranch": "feature/sptm-8-rtl-handover",
+      "summaryNotes": "\u062A\u0645 \u062A\u0641\u0639\u064A\u0644 \u062F\u0639\u0645 \u0627\u0644\u0644\u063A\u0629 \u0627\u0644\u0639\u0631\u0628\u064A\u0629 (RTL) \u0628\u0627\u0644\u0643\u0627\u0645\u0644 \u0641\u064A \u0634\u0627\u0634\u0629 \u062A\u0633\u0644\u064A\u0645 \u0627\u0644\u0648\u0631\u062F\u064A\u0627\u062A \u0648\u062A\u0635\u062F\u064A\u0631 \u0627\u0644\u062A\u0642\u0627\u0631\u064A\u0631 \u0628\u062F\u0648\u0646 \u0623\u062E\u0637\u0627\u0621 \u0645\u062D\u0627\u0630\u0627\u0629.",
+      "hasDiscrepancyFlag": false
+    },
+    {
+      "reportId": 503,
+      "empId": 104,
+      "employeeName": "Hans Mueller",
+      "shiftDate": "2026-12-06",
+      "hoursWorked": 9.5,
+      "activeBranch": "feature/smtp-retry",
+      "summaryNotes": "Investigating overdue SMTP retry timeout on staging server; branch uncommitted changes noted.",
+      "hasDiscrepancyFlag": true
+    }
+  ],
+  "auditLogs": [
+    {
+      "logId": 9001,
+      "taskId": 1001,
+      "taskTitle": "Design Normalized Relational Schema \u0026 C# Domain Entities",
+      "actorId": 102,
+      "actorName": "Yousef Mohamed",
+      "actorRole": "Developer",
+      "oldStatus": "In Progress",
+      "newStatus": "Ready for QA",
+      "actionNote": "Submitted to staging",
+      "createdAt": "2026-11-19 16:20:00"
+    },
+    {
+      "logId": 9002,
+      "taskId": 1001,
+      "taskTitle": "Design Normalized Relational Schema \u0026 C# Domain Entities",
+      "actorId": 105,
+      "actorName": "Shrouk Khalaf",
+      "actorRole": "QATester",
+      "oldStatus": "Ready for QA",
+      "newStatus": "Done",
+      "actionNote": "QA Build Approved",
+      "createdAt": "2026-11-20 11:05:12"
+    },
+    {
+      "logId": 9003,
+      "taskId": 1003,
+      "taskTitle": "Build Immutable Audit Log Trigger on Status Change",
+      "actorId": 102,
+      "actorName": "Yousef Mohamed",
+      "actorRole": "Developer",
+      "oldStatus": "In Progress",
+      "newStatus": "Ready for QA",
+      "actionNote": "QA Staging Notification Dispatched",
+      "createdAt": "2026-12-05 17:45:30"
+    },
+    {
+      "logId": 9004,
+      "taskId": 1004,
+      "taskTitle": "Bilingual EN/AR RTL Shift Handover Module",
+      "actorId": 103,
+      "actorName": "Noran Ahmed",
+      "actorRole": "Developer",
+      "oldStatus": "In Progress",
+      "newStatus": "Ready for QA",
+      "actionNote": "RTL verified in Chrome \u0026 Edge",
+      "createdAt": "2026-12-06 14:10:05"
+    },
+    {
+      "logId": 9005,
+      "taskId": 1012,
+      "taskTitle": "JWT Auth Filter",
+      "actorId": 101,
+      "actorName": "Philopateer Wahed",
+      "actorRole": "ProjectManager",
+      "oldStatus": "None",
+      "newStatus": "Pending",
+      "actionNote": "Assigned to Yousef Mohamed (Workload: 3/5)",
+      "createdAt": "2026-12-18 15:21:08"
+    },
+    {
+      "logId": 9006,
+      "taskId": 1006,
+      "taskTitle": "AWS \u0026 Azure Invoice Cost Reconciliation API",
+      "actorId": 103,
+      "actorName": "Noran Ahmed",
+      "actorRole": "Developer",
+      "oldStatus": "Pending",
+      "newStatus": "Ready for QA",
+      "actionNote": "Auto-dispatched to QA Staging Queue",
+      "createdAt": "2026-12-18 15:21:08"
+    },
+    {
+      "logId": 9007,
+      "taskId": 1003,
+      "taskTitle": "Build Immutable Audit Log Trigger on Status Change",
+      "actorId": 105,
+      "actorName": "Shrouk Khalaf",
+      "actorRole": "QATester",
+      "oldStatus": "Ready for QA",
+      "newStatus": "Done",
+      "actionNote": "QA Staging Build Approved (Project Progress: 42.9%)",
+      "createdAt": "2026-12-18 15:21:08"
+    },
+    {
+      "logId": 9008,
+      "taskId": 1013,
+      "taskTitle": "implement",
+      "actorId": 101,
+      "actorName": "Philopateer Wahed",
+      "actorRole": "ProjectManager",
+      "oldStatus": "None",
+      "newStatus": "Pending",
+      "actionNote": "Assigned to Yousef Mohamed (Workload: 3/5)",
+      "createdAt": "2026-12-22 11:44:54"
+    }
+  ],
+  "defects": [
+    {
+      "bugId": 301,
+      "taskId": 1005,
+      "taskTitle": "Idempotent Overdue Email Alert Dispatcher",
+      "reportedById": 105,
+      "reporterName": "Shrouk Khalaf",
+      "severity": "Major",
+      "stepsToReproduce": "1. Open overdue high-priority task #1005. 2. Refresh browser F5 twice. 3. Observe duplicate alert entries prior to idempotency key patch.",
+      "isResolved": false,
+      "createdAt": "2026-12-04 13:22:00"
+    }
+  ],
+  "cloudSubscriptions": [
+    {
+      "subId": 701,
+      "provider": "AWS",
+      "serviceName": "RDS PostgreSQL Multi-AZ \u0026 EC2 Cluster (eu-central-1)",
+      "invoiceCode": "INV-AWS-2026-1184",
+      "monthlyCostUsd": 1420.50,
+      "deptId": 2,
+      "renewalDate": "2027-01-01",
+      "isActive": true
+    },
+    {
+      "subId": 702,
+      "provider": "Microsoft Azure",
+      "serviceName": "Azure DevOps Pipelines \u0026 Staging App Service",
+      "invoiceCode": "INV-AZR-2026-9042",
+      "monthlyCostUsd": 890.00,
+      "deptId": 4,
+      "renewalDate": "2027-01-01",
+      "isActive": true
+    },
+    {
+      "subId": 703,
+      "provider": "AWS",
+      "serviceName": "Amazon SES Automated Alerting \u0026 S3 Daily Backups",
+      "invoiceCode": "INV-AWS-2026-1209",
+      "monthlyCostUsd": 315.75,
+      "deptId": 5,
+      "renewalDate": "2027-01-01",
+      "isActive": true
+    }
+  ],
+  "notifications": [
+    {
+      "id": 29,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1013: implement",
+      "body": "Task \u0027implement\u0027 (Priority: Medium, Due: 2026-12-20) assigned to Yousef Mohamed violated SLA deadline.",
+      "createdAt": "2026-12-22 11:44:54"
+    },
+    {
+      "id": 28,
+      "category": "TaskAssigned",
+      "recipientRole": "Developer",
+      "subject": "[NEW ASSIGNMENT] Task #1013: implement",
+      "body": "Assigned to Yousef Mohamed on branch \u0027login\u0027 (Priority: Medium, Due: 2026-12-20).",
+      "createdAt": "2026-12-22 11:44:54"
+    },
+    {
+      "id": 27,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1010: RBAC Session Token Validator",
+      "body": "Task \u0027RBAC Session Token Validator\u0027 (Priority: High, Due: 2026-12-10) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-22 11:01:56"
+    },
+    {
+      "id": 26,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1009: Nightly Database Backup Worker",
+      "body": "Task \u0027Nightly Database Backup Worker\u0027 (Priority: Medium, Due: 2026-12-20) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-22 11:01:56"
+    },
+    {
+      "id": 25,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1008: SMTP Relay Retry Queue",
+      "body": "Task \u0027SMTP Relay Retry Queue\u0027 (Priority: High, Due: 2026-12-03) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-22 11:01:56"
+    },
+    {
+      "id": 24,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1007: Legacy Excel Importer Parser",
+      "body": "Task \u0027Legacy Excel Importer Parser\u0027 (Priority: Low, Due: 2026-12-19) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-22 11:01:56"
+    },
+    {
+      "id": 23,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1006: AWS \u0026 Azure Invoice Cost Reconciliation API",
+      "body": "Task \u0027AWS \u0026 Azure Invoice Cost Reconciliation API\u0027 (Priority: Medium, Due: 2026-12-18) assigned to Noran Ahmed violated SLA deadline.",
+      "createdAt": "2026-12-22 11:01:56"
+    },
+    {
+      "id": 22,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1005: Idempotent Overdue Email Alert Dispatcher",
+      "body": "Task \u0027Idempotent Overdue Email Alert Dispatcher\u0027 (Priority: High, Due: 2026-12-01) assigned to Yousef Mohamed violated SLA deadline.",
+      "createdAt": "2026-12-22 11:01:56"
+    },
+    {
+      "id": 21,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1004: Bilingual EN/AR RTL Shift Handover Module",
+      "body": "Task \u0027Bilingual EN/AR RTL Shift Handover Module\u0027 (Priority: Medium, Due: 2026-12-14) assigned to Noran Ahmed violated SLA deadline.",
+      "createdAt": "2026-12-22 11:01:56"
+    },
+    {
+      "id": 20,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1010: RBAC Session Token Validator",
+      "body": "Task \u0027RBAC Session Token Validator\u0027 (Priority: High, Due: 2026-12-10) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-21 18:41:20"
+    },
+    {
+      "id": 19,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1009: Nightly Database Backup Worker",
+      "body": "Task \u0027Nightly Database Backup Worker\u0027 (Priority: Medium, Due: 2026-12-20) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-21 18:41:20"
+    },
+    {
+      "id": 18,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1008: SMTP Relay Retry Queue",
+      "body": "Task \u0027SMTP Relay Retry Queue\u0027 (Priority: High, Due: 2026-12-03) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-21 18:41:20"
+    },
+    {
+      "id": 17,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1007: Legacy Excel Importer Parser",
+      "body": "Task \u0027Legacy Excel Importer Parser\u0027 (Priority: Low, Due: 2026-12-19) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-21 18:41:20"
+    },
+    {
+      "id": 16,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1006: AWS \u0026 Azure Invoice Cost Reconciliation API",
+      "body": "Task \u0027AWS \u0026 Azure Invoice Cost Reconciliation API\u0027 (Priority: Medium, Due: 2026-12-18) assigned to Noran Ahmed violated SLA deadline.",
+      "createdAt": "2026-12-21 18:41:20"
+    },
+    {
+      "id": 15,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1005: Idempotent Overdue Email Alert Dispatcher",
+      "body": "Task \u0027Idempotent Overdue Email Alert Dispatcher\u0027 (Priority: High, Due: 2026-12-01) assigned to Yousef Mohamed violated SLA deadline.",
+      "createdAt": "2026-12-21 18:41:20"
+    },
+    {
+      "id": 14,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1004: Bilingual EN/AR RTL Shift Handover Module",
+      "body": "Task \u0027Bilingual EN/AR RTL Shift Handover Module\u0027 (Priority: Medium, Due: 2026-12-14) assigned to Noran Ahmed violated SLA deadline.",
+      "createdAt": "2026-12-21 18:41:20"
+    },
+    {
+      "id": 13,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1010: RBAC Session Token Validator",
+      "body": "Task \u0027RBAC Session Token Validator\u0027 (Priority: High, Due: 2026-12-10) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-18 15:21:08"
+    },
+    {
+      "id": 12,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1008: SMTP Relay Retry Queue",
+      "body": "Task \u0027SMTP Relay Retry Queue\u0027 (Priority: High, Due: 2026-12-03) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-18 15:21:08"
+    },
+    {
+      "id": 11,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1005: Idempotent Overdue Email Alert Dispatcher",
+      "body": "Task \u0027Idempotent Overdue Email Alert Dispatcher\u0027 (Priority: High, Due: 2026-12-01) assigned to Yousef Mohamed violated SLA deadline.",
+      "createdAt": "2026-12-18 15:21:08"
+    },
+    {
+      "id": 10,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1004: Bilingual EN/AR RTL Shift Handover Module",
+      "body": "Task \u0027Bilingual EN/AR RTL Shift Handover Module\u0027 (Priority: Medium, Due: 2026-12-14) assigned to Noran Ahmed violated SLA deadline.",
+      "createdAt": "2026-12-18 15:21:08"
+    },
+    {
+      "id": 9,
+      "category": "QAReady",
+      "recipientRole": "QATester",
+      "subject": "[QA STAGING QUEUE] Build Ready for Task #1006",
+      "body": "Branch \u0027feature/sptm-12-finops\u0027 for \u0027AWS \u0026 Azure Invoice Cost Reconciliation API\u0027 transitioned to Ready for QA and awaits staging verification.",
+      "createdAt": "2026-12-18 15:21:08"
+    },
+    {
+      "id": 8,
+      "category": "TaskAssigned",
+      "recipientRole": "Developer",
+      "subject": "[NEW ASSIGNMENT] Task #1012: JWT Auth Filter",
+      "body": "Assigned to Yousef Mohamed on branch \u0027feature/sptm-task-1012\u0027 (Priority: High, Due: 2026-12-25).",
+      "createdAt": "2026-12-18 15:21:08"
+    },
+    {
+      "id": 7,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1010: RBAC Session Token Validator",
+      "body": "Task \u0027RBAC Session Token Validator\u0027 (Priority: High, Due: 2026-12-10) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-16 17:30:49"
+    },
+    {
+      "id": 6,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1008: SMTP Relay Retry Queue",
+      "body": "Task \u0027SMTP Relay Retry Queue\u0027 (Priority: High, Due: 2026-12-03) assigned to Hans Mueller violated SLA deadline.",
+      "createdAt": "2026-12-16 17:30:49"
+    },
+    {
+      "id": 5,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1005: Idempotent Overdue Email Alert Dispatcher",
+      "body": "Task \u0027Idempotent Overdue Email Alert Dispatcher\u0027 (Priority: High, Due: 2026-12-01) assigned to Yousef Mohamed violated SLA deadline.",
+      "createdAt": "2026-12-16 17:30:49"
+    },
+    {
+      "id": 4,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1004: Bilingual EN/AR RTL Shift Handover Module",
+      "body": "Task \u0027Bilingual EN/AR RTL Shift Handover Module\u0027 (Priority: Medium, Due: 2026-12-14) assigned to Noran Ahmed violated SLA deadline.",
+      "createdAt": "2026-12-16 17:30:49"
+    },
+    {
+      "id": 3,
+      "category": "OverdueAlert",
+      "recipientRole": "ProjectManager",
+      "subject": "[OR1 OVERDUE ALERT] Task #1003: Build Immutable Audit Log Trigger on Status Change",
+      "body": "Task \u0027Build Immutable Audit Log Trigger on Status Change\u0027 (Priority: High, Due: 2026-12-12) assigned to Yousef Mohamed violated SLA deadline.",
+      "createdAt": "2026-12-16 17:30:49"
+    },
+    {
+      "id": 1,
+      "category": "QAReady",
+      "recipientRole": "QATester",
+      "subject": "[QA STAGING QUEUE] Build Ready for Task #1004",
+      "body": "Branch \u0027feature/sptm-8-rtl-handover\u0027 transitioned to Ready for QA.",
+      "createdAt": "2026-12-06 14:10:05"
+    },
+    {
+      "id": 2,
+      "category": "QAReady",
+      "recipientRole": "QATester",
+      "subject": "[QA STAGING QUEUE] Build Ready for Task #1003",
+      "body": "Branch \u0027feature/sptm-7-audit\u0027 transitioned to Ready for QA.",
+      "createdAt": "2026-12-05 17:45:30"
+    }
+  ]
+}

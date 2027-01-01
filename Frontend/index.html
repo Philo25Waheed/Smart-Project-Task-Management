@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPTM — Smart Project &amp; Task Management System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f294a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='26' font-weight='bold' fill='%2338bdf8'%3ES%3C/text%3E%3C/svg%3E" />
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Custom Enterprise & Offline-Resilient Bootstrap Styles -->
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- Full-Screen RBAC Login Gate Page -->
+  <section id="loginGate" class="login-gate">
+    <div class="card login-gate-card">
+      <div class="card-header bg-navy text-white p-3 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+          <div class="brand-badge">SPTM</div>
+          <div>
+            <div class="fw-bold" data-i18n="loginTitle">SPTM Enterprise Sign-In</div>
+            <div class="small text-info" data-i18n="loginSubtitle">Smart Project &amp; Task Management • Group A4</div>
+          </div>
+        </div>
+        <button id="btnGateLangToggle" class="btn btn-sm btn-warning fw-bold" type="button">العربية (RTL)</button>
+      </div>
+      <div class="card-body p-4">
+        <div id="loginGateError" class="alert alert-danger d-none py-2 small mb-3" role="alert"></div>
+        <form id="loginGateForm">
+          <div class="mb-3">
+            <label for="gateEmail" class="form-label small fw-semibold" data-i18n="lblEmail">Corporate Email</label>
+            <input type="email" id="gateEmail" class="form-control" autocomplete="username" placeholder="pm@sptm.de" value="pm@sptm.de" required />
+          </div>
+          <div class="mb-3">
+            <label for="gatePassword" class="form-label small fw-semibold" data-i18n="lblPassword">Password</label>
+            <input type="password" id="gatePassword" class="form-control" autocomplete="current-password" placeholder="Enter password" value="sptm123" required />
+          </div>
+          <button type="submit" id="btnGateSubmit" class="btn btn-primary w-100 fw-bold py-2 mb-3" data-i18n="btnLoginSubmit">
+            Sign In to SPTM Workspace
+          </button>
+        </form>
+        <div class="border-top pt-3">
+          <div class="small text-muted fw-semibold mb-2" data-i18n="quickDemoLabel">Quick Demo Accounts (Password: <code>sptm123</code>):</div>
+          <div class="d-flex flex-wrap gap-1">
+            <button type="button" class="btn btn-outline-primary demo-role-btn" data-demo-email="pm@sptm.de">PM (Philopateer)</button>
+            <button type="button" class="btn btn-outline-primary demo-role-btn" data-demo-email="yousef@sptm.de">Dev (Yousef)</button>
+            <button type="button" class="btn btn-outline-primary demo-role-btn" data-demo-email="noran@sptm.de">Dev (Noran)</button>
+            <button type="button" class="btn btn-outline-primary demo-role-btn" data-demo-email="qa@sptm.de">QA (Shrouk)</button>
+            <button type="button" class="btn btn-outline-primary demo-role-btn" data-demo-email="admin@sptm.de">Admin (Kerolos)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Application Shell -->
+  <div id="appShell" class="d-none">
+  <!-- Top Enterprise Navigation Bar -->
+  <header class="sptm-navbar shadow-sm">
+    <div class="container-fluid d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-badge">SPTM</div>
+        <div>
+          <h1 class="brand-title mb-0" data-i18n="appTitle">Smart Project &amp; Task Management System</h1>
+          <div class="brand-subtitle" data-i18n="appSubtitle">Native C# OOP Backend • HTML5 / CSS3 / JS / Bootstrap 5 • Group A4</div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span id="apiStatusBadge" class="badge bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2">
+          ● C# API Online (:5080)
+        </span>
+
+        <!-- Role-Based Access Control (RBAC) Active Session Selector -->
+        <div class="d-flex align-items-center gap-2 bg-white bg-opacity-10 rounded px-2 py-1">
+          <label for="roleSelector" class="small text-light mb-0 fw-semibold" data-i18n="activeRoleLabel">RBAC Session:</label>
+          <select id="roleSelector" class="form-select form-select-sm role-select">
+            <option value="101">PM: Philopateer Wahed (Project Manager)</option>
+            <option value="102">DEV: Yousef Mohamed (Backend C#)</option>
+            <option value="103">DEV: Noran Ahmed (Frontend UI)</option>
+            <option value="105">QA: Shrouk Khalaf (QA Staging)</option>
+            <option value="106">ADMIN: Kerolos Nady (Admin &amp; Cloud)</option>
+          </select>
+        </div>
+
+        <button id="btnOpenLogin" class="btn btn-sm btn-outline-light" type="button" data-i18n="btnSignIn">
+          Switch Account
+        </button>
+
+        <button id="btnLogout" class="btn btn-sm btn-danger fw-semibold" type="button" data-i18n="btnLogout">
+          Logout
+        </button>
+
+        <button id="btnLangToggle" class="btn btn-sm btn-warning fw-bold" type="button">
+          العربية (RTL)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Container -->
+  <main class="container-fluid py-3">
+    <!-- Toast / Alert Banner -->
+    <div id="globalAlertBox" class="alert d-none mb-3 shadow-sm" role="alert"></div>
+
+    <!-- Top Executive KPI Summary Strip -->
+    <section class="row g-3 mb-3" id="kpiRow">
+      <div class="col-md-3 col-sm-6">
+        <div class="card kpi-card border-start-primary">
+          <div class="card-body">
+            <div class="kpi-label" data-i18n="kpiProjects">Active Enterprise Projects</div>
+            <div class="d-flex justify-content-between align-items-baseline mt-1">
+              <span class="kpi-value" id="kpiProjectsCount">0</span>
+              <span class="badge bg-primary" id="kpiVelocityBadge">0% Velocity</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="card kpi-card border-start-info">
+          <div class="card-body">
+            <div class="kpi-label" data-i18n="kpiTasks">Active / Total Tasks</div>
+            <div class="d-flex justify-content-between align-items-baseline mt-1">
+              <span class="kpi-value" id="kpiTasksCount">0 / 0</span>
+              <span class="badge bg-info text-dark" id="kpiQAReadyBadge">0 Ready for QA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="card kpi-card border-start-danger">
+          <div class="card-body">
+            <div class="kpi-label" data-i18n="kpiOverdue">Overdue SLA &amp; Open Bugs</div>
+            <div class="d-flex justify-content-between align-items-baseline mt-1">
+              <span class="kpi-value text-danger" id="kpiOverdueCount">0</span>
+              <span class="badge bg-danger" id="kpiBugsBadge">0 Open Defects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="card kpi-card border-start-success">
+          <div class="card-body">
+            <div class="kpi-label" data-i18n="kpiCloud">Monthly Cloud FinOps (AWS/Azure)</div>
+            <div class="d-flex justify-content-between align-items-baseline mt-1">
+              <span class="kpi-value text-success" id="kpiCloudSpend">$0.00</span>
+              <span class="badge bg-secondary" id="kpiAuditCount">0 Audit Logs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Core Role Workspaces Navigation Tabs -->
+    <ul class="nav nav-pills workspace-tabs mb-3 gap-2" id="workspaceNav" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-workspace="pmWorkspace" type="button" data-i18n="tabPM">
+          1. Project Manager &amp; Workload Cap (UC-01)
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-workspace="devWorkspace" type="button" data-i18n="tabDev">
+          2. Developer Kanban, Audit &amp; Shift Handover (UC-02)
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-workspace="qaWorkspace" type="button" data-i18n="tabQA">
+          3. QA Staging Validation &amp; Defects (UC-03)
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-workspace="adminWorkspace" type="button" data-i18n="tabAdmin">
+          4. Admin Productivity, OR1–OR3 &amp; Cloud Costs (UC-04)
+        </button>
+      </li>
+    </ul>
+
+    <!-- ======================================================================= -->
+    <!-- WORKSPACE 1: PROJECT MANAGER (UC-01 / SD-01)                            -->
+    <!-- ======================================================================= -->
+    <section id="pmWorkspace" class="workspace-pane">
+      <div class="row g-3">
+        <!-- Left Column: Assign Task with < 5 Workload Guard + Create Project -->
+        <div class="col-lg-5">
+          <div class="card shadow-sm mb-3">
+            <div class="card-header bg-navy text-white d-flex justify-content-between align-items-center">
+              <span class="fw-bold" data-i18n="assignTaskHeader">Assign Task to Developer (Workload &lt; 5 Guard)</span>
+              <span class="badge bg-warning text-dark">UC-01 • SD-01</span>
+            </div>
+            <div class="card-body">
+              <form id="assignTaskForm">
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold" data-i18n="lblProject">Target Project</label>
+                  <select id="taskProjId" class="form-select form-select-sm" required></select>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold" data-i18n="lblTaskTitle">Task Engineering Title</label>
+                  <input type="text" id="taskTitle" class="form-control form-control-sm" placeholder="e.g., Implement OAuth2 Refresh Endpoint" required />
+                </div>
+                <div class="row g-2 mb-2">
+                  <div class="col-6">
+                    <label class="form-label small fw-semibold" data-i18n="lblDeveloper">Assign Developer</label>
+                    <select id="taskAssignee" class="form-select form-select-sm" required></select>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label small fw-semibold" data-i18n="lblPriority">Priority Tier</label>
+                    <select id="taskPriority" class="form-select form-select-sm">
+                      <option value="High">High (Critical Path)</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="Low">Low</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row g-2 mb-2">
+                  <div class="col-6">
+                    <label class="form-label small fw-semibold" data-i18n="lblDueDate">SLA Due Date</label>
+                    <input type="date" id="taskDueDate" class="form-control form-control-sm" value="2026-12-20" required />
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label small fw-semibold" data-i18n="lblBranch">Git Feature Branch</label>
+                    <input type="text" id="taskBranch" class="form-control form-control-sm" placeholder="feature/sptm-new" />
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold" data-i18n="lblDesc">Technical Specification</label>
+                  <textarea id="taskDesc" class="form-control form-control-sm" rows="2" placeholder="Acceptance criteria and endpoint details..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm w-100 fw-semibold" data-i18n="btnAssignTask">
+                  Validate Workload &amp; Assign Task
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Create Project Card -->
+          <div class="card shadow-sm">
+            <div class="card-header bg-light fw-bold" data-i18n="createProjHeader">Create New Enterprise Project</div>
+            <div class="card-body">
+              <form id="createProjectForm" class="row g-2">
+                <div class="col-12">
+                  <input type="text" id="projTitle" class="form-control form-control-sm" placeholder="Project Title (e.g., ERP Connector v2)" required />
+                </div>
+                <div class="col-6">
+                  <input type="date" id="projDeadline" class="form-control form-control-sm" value="2027-02-01" required />
+                </div>
+                <div class="col-6">
+                  <input type="number" id="projBudget" class="form-control form-control-sm" placeholder="Budget USD" value="25000" min="1000" required />
+                </div>
+                <div class="col-12">
+                  <input type="text" id="projDesc" class="form-control form-control-sm" placeholder="Scope &amp; deliverables summary" />
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-outline-primary btn-sm w-100 fw-semibold" data-i18n="btnCreateProj">
+                    + Initialize Project
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Developer Workload Cap Matrix + Project Progress Portfolio -->
+        <div class="col-lg-7">
+          <div class="card shadow-sm mb-3">
+            <div class="card-header bg-navy text-white d-flex justify-content-between align-items-center">
+              <span class="fw-bold" data-i18n="workloadHeader">Developer Workload Allocation Matrix (Max 5 Active Tasks Rule)</span>
+              <span class="badge bg-info text-dark">FR-01 Enforced</span>
+            </div>
+            <div class="card-body" id="developerWorkloadContainer"></div>
+          </div>
+
+          <div class="card shadow-sm mb-3">
+            <div class="card-header bg-light fw-bold d-flex justify-content-between align-items-center">
+              <span data-i18n="portfolioHeader">Active Projects &amp; Derived Progress (/progressPct)</span>
+              <span class="small text-muted">Composition: Project ♦— Task</span>
+            </div>
+            <div class="card-body" id="projectsPortfolioContainer"></div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-header bg-light fw-bold d-flex justify-content-between align-items-center">
+              <span data-i18n="notificationsHeader">Live Automated Notification Stream</span>
+              <span class="badge bg-secondary" id="notifCountBadge">0</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="list-group list-group-flush small-scroll" id="notificationFeed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- WORKSPACE 2: DEVELOPER KANBAN, AUDIT LOG & SHIFT HANDOVER (UC-02/SD-02) -->
+    <!-- ======================================================================= -->
+    <section id="devWorkspace" class="workspace-pane d-none">
+      <!-- 4-Column Real-Time Kanban Task Board -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-navy text-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span class="fw-bold" data-i18n="kanbanHeader">Real-Time Engineering Task Board (Immutable Audit Log on Every Transition)</span>
+          <div class="d-flex align-items-center gap-2">
+            <select id="devFilterSelect" class="form-select form-select-sm" style="width:auto;">
+              <option value="0">All Developers</option>
+            </select>
+            <span class="badge bg-warning text-dark">UC-02 • SD-02</span>
+          </div>
+        </div>
+        <div class="card-body bg-subtle-grid">
+          <div class="row g-3" id="kanbanBoardRow"></div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <!-- Digital End-of-Shift Handover Submission (FR-05 & SPTM-14 Bilingual RTL) -->
+        <div class="col-lg-5">
+          <div class="card shadow-sm h-100">
+            <div class="card-header bg-navy text-white d-flex justify-content-between align-items-center">
+              <span class="fw-bold" data-i18n="shiftHeader">Submit Digital End-of-Shift Handover</span>
+              <span class="badge bg-success">EN / AR RTL Ready</span>
+            </div>
+            <div class="card-body">
+              <form id="shiftHandoverForm">
+                <div class="row g-2 mb-2">
+                  <div class="col-6">
+                    <label class="form-label small fw-semibold">Hours Worked</label>
+                    <input type="number" step="0.5" min="0.5" max="16" id="shiftHours" class="form-control form-control-sm" value="8.0" required />
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label small fw-semibold">Active Git Branch</label>
+                    <input type="text" id="shiftBranch" class="form-control form-control-sm" value="feature/sptm-7-audit" required />
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Handover Notes (Supports English LTR &amp; Arabic RTL — dir="auto")</label>
+                  <textarea id="shiftNotes" dir="auto" class="form-control form-control-sm" rows="3" placeholder="اكتب ملاحظات تسليم الوردية بالعربية أو الإنجليزية..." required></textarea>
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="shiftDiscrepancy" />
+                  <label class="form-check-label small" for="shiftDiscrepancy">
+                    Flag uncommitted repository state / local branch discrepancy
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-success btn-sm w-100 fw-semibold">
+                  Submit &amp; Reconcile Shift Handover Report
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Immutable Security Audit Trail Table -->
+        <div class="col-lg-7">
+          <div class="card shadow-sm h-100">
+            <div class="card-header bg-light fw-bold d-flex justify-content-between align-items-center">
+              <span data-i18n="auditHeader">Immutable Security Audit Trail (audit_logs)</span>
+              <span class="badge bg-dark">Append-Only NFR</span>
+            </div>
+            <div class="table-responsive small-scroll">
+              <table class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Log #</th>
+                    <th>Timestamp (UTC)</th>
+                    <th>Actor (Role)</th>
+                    <th>Task</th>
+                    <th>Transition</th>
+                    <th>Audit Note</th>
+                  </tr>
+                </thead>
+                <tbody id="auditLogsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- WORKSPACE 3: QA STAGING VALIDATION & DEFECT TRACKING (UC-03 / SD-03)    -->
+    <!-- ======================================================================= -->
+    <section id="qaWorkspace" class="workspace-pane d-none">
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="card shadow-sm">
+            <div class="card-header bg-navy text-white d-flex justify-content-between align-items-center">
+              <span class="fw-bold" data-i18n="qaQueueHeader">QA Staging Build Validation Queue (Status = Ready for QA)</span>
+              <span class="badge bg-warning text-dark">UC-03 • SD-03</span>
+            </div>
+            <div class="card-body" id="qaQueueContainer"></div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+              <span class="fw-bold" data-i18n="defectsHeader">Tracked QA Defects &amp; Rework Backlog</span>
+              <span class="badge bg-light text-danger" id="defectTotalBadge">0 Bugs</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="list-group list-group-flush" id="defectsListContainer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- WORKSPACE 4: ADMIN REPORTS, DECISION TABLE & CLOUD FINOPS (UC-04/SD-04) -->
+    <!-- ======================================================================= -->
+    <section id="adminWorkspace" class="workspace-pane d-none">
+      <!-- Report Controls Bar -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="fw-bold text-navy">Executive Productivity &amp; Alert Engine (UC-04 • SD-04):</span>
+            <select id="reportDeptFilter" class="form-select form-select-sm" style="width:auto;">
+              <option value="0">All 5 Enterprise Departments</option>
+            </select>
+            <button id="btnRunReport" class="btn btn-primary btn-sm fw-semibold" type="button">
+              Run Overdue Scan &amp; Reconcile Report
+            </button>
+          </div>
+          <div class="d-flex gap-2">
+            <button id="btnExportCsv" class="btn btn-outline-secondary btn-sm" type="button" data-i18n="btnExportCsv">
+              Export CSV / Excel (UTF-8 RTL)
+            </button>
+            <button id="btnExportPdf" class="btn btn-outline-danger btn-sm fw-semibold" type="button" data-i18n="btnExportPdf">
+              Export PDF Report
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <!-- Decision Table Consolidated Critical Checklist Matrix (OR1 & OR2) -->
+        <div class="col-lg-7">
+          <div class="card shadow-sm h-100">
+            <div class="card-header bg-navy text-white d-flex justify-content-between align-items-center">
+              <span class="fw-bold">Decision Table Critical Checklist Matrix (Rules OR1 &amp; OR2)</span>
+              <span class="badge bg-warning text-dark">Section 06 Engine</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm table-striped align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Task #</th>
+                    <th>Title</th>
+                    <th>Assignee</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Evaluated Rule</th>
+                  </tr>
+                </thead>
+                <tbody id="criticalMatrixBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- AWS / Microsoft Azure Cloud Subscriptions & New Invoice Logger -->
+        <div class="col-lg-5">
+          <div class="card shadow-sm h-100">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+              <span class="fw-bold">AWS &amp; Microsoft Azure Cloud FinOps (FR-08)</span>
+              <span class="badge bg-light text-success" id="cloudSumBadge">$0.00 / mo</span>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive mb-3">
+                <table class="table table-sm align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Vendor</th>
+                      <th>Service &amp; Invoice</th>
+                      <th class="text-end">Monthly USD</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cloudTableBody"></tbody>
+                </table>
+              </div>
+              <form id="addCloudForm" class="row g-2 border-top pt-2">
+                <div class="col-4">
+                  <select id="cloudProvider" class="form-select form-select-sm">
+                    <option value="AWS">AWS</option>
+                    <option value="Microsoft Azure">Azure</option>
+                  </select>
+                </div>
+                <div class="col-8">
+                  <input type="text" id="cloudService" class="form-control form-control-sm" placeholder="Cloud Service Description" required />
+                </div>
+                <div class="col-4">
+                  <input type="text" id="cloudInvoice" class="form-control form-control-sm" placeholder="INV-AWS-2026" required />
+                </div>
+                <div class="col-4">
+                  <input type="number" step="0.01" min="0" id="cloudCost" class="form-control form-control-sm" placeholder="Cost USD" required />
+                </div>
+                <div class="col-4">
+                  <select id="cloudDeptId" class="form-select form-select-sm"></select>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-outline-success btn-sm w-100 fw-semibold" data-i18n="btnAddCloud">+ Record Cloud Vendor Invoice</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reconciled Digital Shift Handover Reports Table (Bilingual RTL/LTR) -->
+      <div class="card shadow-sm">
+        <div class="card-header bg-light fw-bold d-flex justify-content-between align-items-center">
+          <span>Reconciled End-of-Shift Handover Logbook (Bilingual dir="auto" Alignment)</span>
+          <span class="badge bg-secondary" id="shiftTotalHoursBadge">0 hrs</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Report #</th>
+                <th>Date</th>
+                <th>Developer</th>
+                <th>Hours</th>
+                <th>Active Branch</th>
+                <th>Operational Notes (EN / AR RTL)</th>
+                <th>Reconciliation</th>
+              </tr>
+            </thead>
+            <tbody id="shiftReportsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div><!-- /#appShell -->
+
+  <!-- Authentication Login Modal -->
+  <div id="loginModal" class="custom-modal d-none">
+    <div class="custom-modal-dialog card shadow-lg">
+      <div class="card-header bg-navy text-white d-flex justify-content-between align-items-center">
+        <span class="fw-bold">RBAC Employee Authentication (Employee.Login)</span>
+        <button type="button" class="btn-close btn-close-white" id="btnCloseLogin"></button>
+      </div>
+      <div class="card-body">
+        <div id="loginModalError" class="alert alert-danger d-none py-2 small mb-2" role="alert"></div>
+        <form id="loginForm">
+          <div class="mb-2">
+            <label for="loginEmail" class="form-label small fw-semibold">Corporate Email</label>
+            <input type="email" id="loginEmail" class="form-control form-control-sm" autocomplete="username" value="pm@sptm.de" required />
+          </div>
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label small fw-semibold">Password (Demo: sptm123)</label>
+            <input type="password" id="loginPassword" class="form-control form-control-sm" autocomplete="current-password" value="sptm123" required />
+          </div>
+          <div class="small text-muted mb-3">
+            Accounts: <code>pm@sptm.de</code> | <code>yousef@sptm.de</code> | <code>qa@sptm.de</code> | <code>admin@sptm.de</code>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm w-100 fw-semibold">Authenticate Against C# Server</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS + Native ES6 Application Controller -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.cache
+*.log
+*.zip
+node_modules/
+__pycache__/
+*.pyc
+.env
+appsettings.Local.json
